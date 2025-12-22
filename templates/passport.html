@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample Passport Application Form</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        h1 { text-align: center; }
+        form { border: 1px solid #ccc; padding: 20px; background: #f9f9f9; }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+        fieldset { margin-top: 20px; padding: 15px; border: 1px solid #aaa; }
+        legend { font-weight: bold; }
+        .row { display: flex; gap: 20px; }
+        .col { flex: 1; }
+        button { margin-top: 20px; padding: 10px 20px; background: #007bff; color: white; border: none; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        small { display: block; margin-top: 20px; color: #666; }
+    </style>
+</head>
+<body>
+
+    {% if age >= 18 %}
+
+    <h1>Sample Passport Application  you can apply the passport</h1>
+
+    <p><strong>Note:</strong> This is a fictional sample HTML form for demonstration purposes only. It is not an official government form and cannot be used to apply for a real passport. For official applications, visit your country's government passport website (e.g., travel.state.gov for U.S. passports).</p>
+
+    <form action="#" method="post">
+        <fieldset>
+            <legend>Personal Information</legend>
+            
+            <label for="full-name">Full Name (Last, First, Middle)</label>
+            <input type="text" id="full-name" name="full_name" required>
+            
+            <div class="row">
+                <div class="col">
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" id="dob" name="dob" required>
+                </div>
+                <div class="col">
+                    <label for="gender">Gender</label>
+                    <select id="gender" name="gender" required>
+                        <option value="">Select</option>
+                        <option value="M">Male</option>
+                        <option value="F">Female</option>
+                        <option value="X">X (Unspecified)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <label for="place-birth">Place of Birth (City, State, Country)</label>
+            <input type="text" id="place-birth" name="place_birth" required>
+            
+            <label for="ssn">Social Security Number (if applicable)</label>
+            <input type="text" id="ssn" name="ssn" placeholder="XXX-XX-XXXX">
+            
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required>
+            
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" required>
+        </fieldset>
+        
+        <fieldset>
+            <legend>Mailing Address</legend>
+            
+            <label for="address">Street Address</label>
+            <input type="text" id="address" name="address" required>
+            
+            <div class="row">
+                <div class="col">
+                    <label for="city">City</label>
+                    <input type="text" id="city" name="city" required>
+                </div>
+                <div class="col">
+                    <label for="state">State/Province</label>
+                    <input type="text" id="state" name="state" required>
+                </div>
+                <div class="col">
+                    <label for="zip">ZIP/Postal Code</label>
+                    <input type="text" id="zip" name="zip" required>
+                </div>
+            </div>
+            
+            <label for="country">Country</label>
+            <input type="text" id="country" name="country" required>
+        </fieldset>
+        
+        <fieldset>
+            <legend>Passport Details</legend>
+            
+            <label for="type">Application Type</label>
+            <select id="type" name="type" required>
+                <option value="">Select</option>
+                <option value="new">New Passport</option>
+                <option value="renewal">Renewal</option>
+                <option value="replacement">Lost/Stolen Replacement</option>
+            </select>
+            
+            <label for="previous-passport">Previous Passport Number (if renewal/replacement)</label>
+            <input type="text" id="previous-passport" name="previous_passport">
+            
+            <label for="photo">Upload Passport Photo (2x2 inches, JPEG format)</label>
+            <input type="file" id="photo" name="photo" accept="image/jpeg,image/png">
+        </fieldset>
+        
+        <fieldset>
+            <legend>Parent/Guardian Information (for minors under 16)</legend>
+            
+            <label for="parent-name">Parent/Guardian Full Name</label>
+            <input type="text" id="parent-name" name="parent_name">
+            
+            <label for="parent-relation">Relationship to Applicant</label>
+            <input type="text" id="parent-relation" name="parent_relation">
+        </fieldset>
+        
+        <button type="submit">Submit Application</button>
+    </form>
+    
+    <small>This sample form collects data but does not process real applications. In a real implementation, you would connect it to a backend server for secure handling.</small>
+    
+
+
+    {%else%}
+    <h1> Your Not eligible for the passport as the age is less than 18</h1>
+
+    {% endif %}
+</body>
+</html>
